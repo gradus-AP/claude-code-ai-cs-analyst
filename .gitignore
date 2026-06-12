@@ -1,0 +1,6 @@
+data/cs_poc.db
+test/*.db
+data/__pycache__/
+eval/__pycache__/
+__pycache__/
+.DS_Store

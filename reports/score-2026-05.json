@@ -1,0 +1,649 @@
+{
+  "run_id": "a1b2c3d4",
+  "scored_at": "2026-06-12T21:38:05",
+  "target_month": "2026-05",
+  "db_path": null,
+  "hypotheses": [
+    {
+      "id": "A",
+      "text": "Monthly契約はAnnualより1.8倍の解約率（41.2% vs 22.7%）。Monthly×Pro/Starterが最高リスクセグメント（42.9%）",
+      "level": "集計",
+      "validation": {
+        "matched_companies": 20,
+        "matched_churned": 14,
+        "note": "月次継続中20社MRR合計320万円、平均更新9.6日"
+      },
+      "adopted": true,
+      "weight_in_judgment": "重視"
+    },
+    {
+      "id": "B",
+      "text": "utilization_slope < 0 かつ recent_utilization < 0.65 の企業は解約リスクが高い",
+      "level": "個別",
+      "validation": {
+        "matched_companies": 13,
+        "matched_churned": 5,
+        "note": "該当13社中5社解約(38.5%) vs ベースライン29%"
+      },
+      "adopted": true,
+      "weight_in_judgment": "参考"
+    },
+    {
+      "id": "C",
+      "text": "直近6ヶ月以内に「解約手続き」トピックの問い合わせを行った継続中企業はアーリーウォーニング",
+      "level": "個別",
+      "validation": {
+        "matched_companies": 23,
+        "matched_churned": 9,
+        "note": "精度39.1%、カバレッジ31%。エスカレーション・対応中は特に重視"
+      },
+      "adopted": true,
+      "weight_in_judgment": "参考"
+    }
+  ],
+  "scores": [
+    {
+      "company_id": "C001",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "Starter/monthly、17日後更新、利用率70%。H-A該当のみ、低MRRだが月次リスク構造で中程度。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C002",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "Pro/monthly、15日後更新、利用率75%。H-A該当で月次リスクあるが利用率は許容水準。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C004",
+      "risk_level": "high",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "Enterprise/monthly、更新2日後に利用率40%と著しく低い。回復傾向(slope+0.12)はあるが現時点の低利用は解約障壁が低い状態。400K MRR。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C005",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "Starter/monthly、21日後更新、利用率73%。H-A該当のみ、低MRRだが月次リスク構造で中程度。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C007",
+      "risk_level": "low",
+      "hypothesis_hits": [
+        "C"
+      ],
+      "rationale": "annual Pro、解約手続き問い合わせ(解決済み)はあるが利用率95%と高く、更新まで320日。積極的なリスクシグナルなし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C008",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率68%・更新167日後で積極的なリスクシグナルなし。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C009",
+      "risk_level": "high",
+      "hypothesis_hits": [
+        "A",
+        "C"
+      ],
+      "rationale": "Pro/monthly、更新16日後で利用率66%。解約手続き問い合わせ履歴(2025-12、解決済み)あり。月次更新前の二重リスク。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C011",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率72%・更新246日後で積極的なリスクシグナルなし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C012",
+      "risk_level": "low",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "monthly 該当だが利用率100%と非常に良好。更新リスクは低い。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C013",
+      "risk_level": "low",
+      "hypothesis_hits": [
+        "C"
+      ],
+      "rationale": "annual Pro、解約手続き問い合わせ(解決済み)はあるが利用率86%と高く、更新まで260日。積極的なリスクシグナルなし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C014",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率63%・更新45日後。主要リスクシグナル非該当。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C015",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "C"
+      ],
+      "rationale": "Pro/annual、解約手続き対応中(未解決)。利用率99%と矛盾するが、契約条件・価格への不満の可能性。更新まで243日あるが未解決ステータスは要確認。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C016",
+      "risk_level": "high",
+      "hypothesis_hits": [
+        "A",
+        "B"
+      ],
+      "rationale": "monthly+H-B二重シグナル。更新8日後に利用率57%かつ下降トレンド(-0.014/月)。即時CSフォロー要。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C017",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率76%・更新102日後で積極的なリスクシグナルなし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C018",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "B"
+      ],
+      "rationale": "Enterprise/annual、H-B該当(利用率62%、slope-0.004)、更新149日後、400K MRR。下降トレンドは緩やかだが高MRRのため早期介入価値あり。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C020",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "Pro/monthly、20日後更新、利用率79%。H-A該当のみ、利用率はやや低めだが直近の懸念シグナルなし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C021",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率44%は低いが傾き+0.08/月で急速回復中。オンボーディング期と考えられる。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C022",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率73%・更新205日後で積極的なリスクシグナルなし。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C023",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率76%・更新189日後で積極的なリスクシグナルなし。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C025",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率60%はやや低いが年間契約・更新284日後。シグナル複合なし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C027",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率73%・更新244日後で積極的なリスクシグナルなし。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C028",
+      "risk_level": "high",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "monthly Starter、更新期限本日到来(0日)。利用率57%で低く自動更新されない可能性。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C030",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率67%・更新335日後で積極的なリスクシグナルなし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C031",
+      "risk_level": "high",
+      "hypothesis_hits": [
+        "C"
+      ],
+      "rationale": "解約手続きエスカレーション中(対応中)。利用率74%・更新206日後と直接的な更新リスクは低いが、エスカレ解約問い合わせは意思決定者関与の可能性があり最優先で確認。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C033",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率80%・更新130日後で積極的なリスクシグナルなし。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C034",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率97%・更新355日後で積極的なリスクシグナルなし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C035",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率100%・更新284日後で積極的なリスクシグナルなし。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C036",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率83%・更新194日後で積極的なリスクシグナルなし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C037",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "monthly Starter、更新期限超過(-3日)。利用率87%と良好で自発的離脱リスクは低いが、overdue状態の解消を確認すべき。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C038",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率73%・更新213日後で積極的なリスクシグナルなし。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C040",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率72%・更新85日後で積極的なリスクシグナルなし。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C043",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率43%は低いが傾き+0.26/月で急速回復中。オンボーディング期と考えられる。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C044",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率100%・更新24日後。主要リスクシグナル非該当。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C045",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "B"
+      ],
+      "rationale": "Starter/annual、H-B該当(利用率50%、slope負)。低MRRだが利用率下降継続は解約リスクの前兆。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C046",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率42%は低いが傾き+0.20/月で急速回復中。オンボーディング期と考えられる。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C048",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "B"
+      ],
+      "rationale": "Starter/annual、H-B該当(利用率60%、slope-0.003)、更新358日後。更新は遠いが低利用率が継続する場合は次回更新リスクとなりうる。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C049",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率74%・更新141日後で積極的なリスクシグナルなし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C050",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "B"
+      ],
+      "rationale": "Starter/annual、H-B該当(利用率50%、slope負)。低MRRだが利用率下降継続は解約リスクの前兆。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C051",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率73%・更新176日後で積極的なリスクシグナルなし。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C053",
+      "risk_level": "low",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "monthly 該当だが利用率100%と非常に良好。更新リスクは低い。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C054",
+      "risk_level": "high",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "Enterprise/monthly、明日更新(1日)、400K MRR。利用率83%は許容水準だが月次決済のため明日の更新確認が緊急。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C055",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率40%は低いが傾き+0.10/月で急速回復中。オンボーディング期と考えられる。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C056",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "B"
+      ],
+      "rationale": "Starter/annual、H-B該当(利用率60%、slope負)。低MRRだが利用率下降継続は解約リスクの前兆。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C059",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率100%・更新341日後で積極的なリスクシグナルなし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C062",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "A",
+        "C"
+      ],
+      "rationale": "Enterprise/monthly、12日後更新、利用率100%。解約手続き問い合わせ(解決済み)は情報収集の可能性大。高利用率が主な反証。400K MRR要監視。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C063",
+      "risk_level": "high",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "Pro/monthly、更新6日後に利用率60%。月次課金かつ直近6日での確認猶予がない。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C066",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率62%はやや低いが年間契約・更新79日後。シグナル複合なし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C067",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "C"
+      ],
+      "rationale": "Pro/annual、解約手続き問い合わせ(2026-03解決済み)、更新36日後。利用率79%で問題なし。2ヶ月前の問い合わせだが更新間近なため要フォロー。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C068",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率65%はやや低いが年間契約・更新157日後。シグナル複合なし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C069",
+      "risk_level": "low",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "monthly 該当だが利用率90%と非常に良好。更新リスクは低い。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C072",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率50%はやや低いが年間契約・更新190日後。シグナル複合なし。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C073",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "Enterprise/monthly、12日後更新、利用率87%。H-A該当だが利用率良好。400K MRRのため更新確認を推奨。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C075",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率100%・更新187日後で積極的なリスクシグナルなし。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C077",
+      "risk_level": "high",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "Pro/monthly、更新6日後で利用率66%かつ下降トレンド(-0.014/月)。H-A・slope悪化の二重シグナル。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C078",
+      "risk_level": "high",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "monthly Starter、更新期限超過(-2日)。利用率60%で中程度のリスク。overdue状態の確認が急務。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C079",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率100%・更新226日後で積極的なリスクシグナルなし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C080",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率49%は低いが傾き+0.14/月で急速回復中。オンボーディング期と考えられる。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C081",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率100%・更新84日後で積極的なリスクシグナルなし。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C083",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率92%・更新357日後で積極的なリスクシグナルなし。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C084",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率47%は低いが傾き+0.15/月で急速回復中。オンボーディング期と考えられる。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C086",
+      "risk_level": "low",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "monthly 該当だが利用率100%と非常に良好。更新リスクは低い。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C087",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率73%・更新190日後で積極的なリスクシグナルなし。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C088",
+      "risk_level": "high",
+      "hypothesis_hits": [
+        "A"
+      ],
+      "rationale": "Pro/monthly、更新2日後に利用率49%と非常に低い。回復slope(+0.16)は急だがオンボーディング期の可能性も否定できず、更新直前の低利用率は高リスク。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C091",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "B"
+      ],
+      "rationale": "Starter/annual、H-B該当(利用率60%、slope負)。低MRRだが利用率下降継続は解約リスクの前兆。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C092",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率81%・更新83日後で積極的なリスクシグナルなし。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C093",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率75%・更新189日後で積極的なリスクシグナルなし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C094",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率99%・更新173日後で積極的なリスクシグナルなし。",
+      "mrr": 400000
+    },
+    {
+      "company_id": "C095",
+      "risk_level": "mid",
+      "hypothesis_hits": [
+        "B"
+      ],
+      "rationale": "Pro/annual、H-B該当(利用率65%、slope-0.012)、更新335日後。利用率の下降は緩やかだが継続監視推奨。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C097",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率71%・更新153日後で積極的なリスクシグナルなし。",
+      "mrr": 150000
+    },
+    {
+      "company_id": "C098",
+      "risk_level": "low",
+      "hypothesis_hits": [],
+      "rationale": "利用率73%・更新7日後。主要リスクシグナル非該当。",
+      "mrr": 50000
+    },
+    {
+      "company_id": "C099",
+      "risk_level": "mid",
+      "hypothesis_hits": [],
+      "rationale": "Pro/annual、更新期限超過(-2日)、利用率100%。利用は活発だが管理面でのoverdue状態は確認が必要。",
+      "mrr": 150000
+    }
+  ],
+  "aggregate_insights": [
+    {
+      "finding": "monthly契約はannualの1.8倍の解約率（41.2% vs 22.7%）",
+      "evidence": {
+        "monthly_churn": 0.412,
+        "annual_churn": 0.227,
+        "ratio": 1.82
+      }
+    },
+    {
+      "finding": "monthly継続中20社の平均更新まで9.6日で即時アクションが必要",
+      "evidence": {
+        "monthly_active": 20,
+        "avg_days_to_renewal": 9.6,
+        "mrr_total": 3200000
+      }
+    },
+    {
+      "finding": "高橋担当のmonthly解約率50%（5/10社）で全体より高い（因果は不確実）",
+      "evidence": {
+        "takahashi_monthly_churn": 0.5,
+        "overall_monthly_churn": 0.412
+      }
+    }
+  ],
+  "risk_summary": {
+    "high": {
+      "count": 10,
+      "mrr": 1700000
+    },
+    "mid": {
+      "count": 17,
+      "mrr": 2500000
+    },
+    "low": {
+      "count": 44,
+      "mrr": 8150000
+    }
+  }
+}
